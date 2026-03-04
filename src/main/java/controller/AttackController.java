@@ -7,7 +7,7 @@ public class AttackController {
 
     // 三个子项目 jar 的路径
     private static final String SLICE_JAR = "jars/5g-analog-communication-slice.jar";
-    private static final String BROADCAST_JAR = "jars/5g-analog-communication-BroadcastAttack.jar";
+    private static final String BROADCAST_JAR = "jars/5g-analog-communication-BroadcastAttack-1.0-SNAPSHOT.jar";
     private static final String FAKE5GMM_JAR = "jars/5g-analog-communication-5gMM.jar";
 
     private static final String DETECTION_JAR = "jars/AttackDetectionSystem.jar";
@@ -31,7 +31,10 @@ public class AttackController {
                 runJar(SLICE_JAR, "mitm");
                 break;
             case "broadcast":
-                runJar(BROADCAST_JAR);
+                runJar(BROADCAST_JAR,"broadcast");
+                break;
+            case "suci":
+                runJar(BROADCAST_JAR,"suci");
                 break;
             case "fake5gmm":
                 runJar(FAKE5GMM_JAR);

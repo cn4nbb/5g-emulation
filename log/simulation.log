@@ -1,140 +1,141 @@
-UPF: GTP-U Transponder starting on port=2152
-gNB: has added UE RRC connection 68377659
-gNB: Connect context Key=68377659
-gNB: has added UE NGAP connection 68377659
-UE[null][SM] Current States => RRC=IDLE, NAS=UNREGISTERED
-=== UE start ===
-UE[ue1][SM] RRC -> CONNECTING
-UE[ue1][SM] Current States => RRC=CONNECTING, NAS=UNREGISTERED
-UE[ue1][Rrc] send RRC Setup Request
-TimerManager: start timer T3560, Timeout=5000ms
-PhysicalChannel: downlink forward to UE RRC/NGAP
-gNB RRC: receive RRC Setup Request
-gNB RRC: send RRC Setup
-gNB[68377659]: receive RRC Setup Request
-PhysicalChannel: downlink forward to UE RRC/NGAP
-UE[ue1][Rrc] receive RRC Setup
-UE[ue1][Rrc] send RRC Setup Complete
-TimerManager: cancel timer T3560
-UE[ue1] RRC connected￯ﾼﾌsend NAS Registration Request
-UE[ue1][SM] RRC -> CONNECTED
-UE[ue1][SM] Current States => RRC=CONNECTED, NAS=UNREGISTERED
-UE[ue1][SM] NAS -> REGISTRATION_PENDING
-UE[ue1][SM] Current States => RRC=CONNECTED, NAS=REGISTRATION_PENDING
-UE[ue1] try slice SST=1,SD=0x000001
-UE[ue1][NAS] build Registration Request, seq=0
-UE[ue1][Ngap] send UplinkNASTransport
-TimerManager: start timer T3560, Timeout=5000ms
-PhysicalChannel: downlink forward to UE RRC/NGAP
-gNB RRC: receive RRC Setup Complete
-gNB[68377659]: RRC Connection completed
-PhysicalChannel: uplink forward to gNB NGAP
-NSSF: UE=68377659 request slice SST=1,SD=0x000001 verify success
-AMF: receive Registration Request
-AUSF: Generate complete Authentication Request
-PhysicalChannel: uplink forward to gNB NGAP
-UE[ue1][Ngap] receive DownlinkNASTransport
-TimerManager: cancel timer T3560
-UE[ue1][NAS] receive Authentication Request
-UE[ue1] handle Authentication Request
-UE[ue1][SEC] derive kAmf, knasEnc, knasInt (based CK/IK)
-UE[ue1][SEC] Certification passed ￢ﾆﾒ return RES
-UE[ue1][NAS] build Authentication Response, seq=1
-UE[ue1][Ngap] send UplinkNASTransport
-TimerManager: start timer T3561, Timeout=5000ms
-PhysicalChannel: uplink forward to gNB NGAP
-AMF: receive Authentication Response
-AMF: RES Verification passed
-AMF: 5G-AKA Authentication successful, preparing to send Security Mode Command
-AMF: send Security Mode Command
-PhysicalChannel: uplink forward to gNB NGAP
-UE[ue1][Ngap] receive DownlinkNASTransport
-TimerManager: cancel timer T3561
-UE[ue1][NAS] receive Security Mode Command
-UE[ue1] handle Security Mode Command
-UE[ue1] 5G-AKA Authentication completed, secure mode is about to be activated.
-UE[ue1][SEC] Handle safe mode commands and activate safety
-UE[ue1][NAS] build Security Mode Complete(security protect), seq=2
-UE[ue1][Ngap] send UplinkNASTransport
-PhysicalChannel: uplink forward to gNB NGAP
-AMF: receive Security Mode Complete￯ﾼﾈProtected￯ﾼﾉ
-AMF: send Registration Accept
-SMF: PDU session established -> 68377659:1761906845921[SST=1,SD=0x000001,internet]
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 21, cap: 2048))
-PhysicalChannel: uplink forward to gNB NGAP
-UE[ue1][Ngap] receive DownlinkNASTransport
-UE[ue1][NAS] receive Registration Accept
-UE[ue1] handle Registration Accept
-UE[ue1][SM] NAS -> REGISTERED
-UE[ue1][SM] Current States => RRC=CONNECTED, NAS=REGISTERED
-UE[ue1][SM] NAS -> SECURITY_ACTIVE
-UE[ue1][SM] Current States => RRC=CONNECTED, NAS=SECURITY_ACTIVE
-UE[ue1] Registration completed successfully
-Simulator: RegistrationResult=true, cause=0
-====Network slicing attack simulation====
-NSSF: UE=attacker01 request slice SST=1,SD=0x000001 verify success
-NSSF: UE=attacker01 request slice SST=1,SD=0x999999 verify fail
-NSSF: UE=attacker01 request slice SST=2,SD=0x000002 verify fail
-Attacker discover 1 valid slices: [entity.common.slice.SliceProfile@b3ca52e]
-SMF: PDU session established -> attacker01_fakeUE0:1761906865542[SST=1,SD=0x000001,internet]
-SMF: PDU session established -> attacker01_fakeUE2:1761906865542[SST=1,SD=0x000001,internet]
-SMF: PDU session established -> attacker01_fakeUE1:1761906865542[SST=1,SD=0x000001,internet]
-SMF: PDU session established -> attacker01_fakeUE3:1761906865542[SST=1,SD=0x000001,internet]
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session released -> attacker01_fakeUE1:1761906867548
-SMF: PDU session established -> attacker01_fakeUE4:1761906867549[SST=1,SD=0x000001,internet]
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
-SMF: PDU session modified -> null
-SMF: PDU session released -> attacker01_fakeUE0:1761906867661
-SMF: PDU session established -> attacker01_fakeUE5:1761906867661[SST=1,SD=0x000001,internet]
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
-SMF: PDU session modified -> null
-SMF: PDU session released -> attacker01_fakeUE3:1761906867728
-SMF: PDU session established -> attacker01_fakeUE6:1761906867728[SST=1,SD=0x000001,internet]
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
-SMF: PDU session modified -> null
-SMF: PDU session released -> attacker01_fakeUE2:1761906867836
-SMF: PDU session established -> attacker01_fakeUE7:1761906867836[SST=1,SD=0x000001,internet]
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session released -> attacker01_fakeUE5:1761906869934
-SMF: PDU session established -> attacker01_fakeUE8:1761906869934[SST=1,SD=0x000001,internet]
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, SimpleLeakAwareByteBuf(PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048)))
-SMF: PDU session modified -> null
-SMF: PDU session released -> attacker01_fakeUE6:1761906869999
-SMF: PDU session established -> attacker01_fakeUE9:1761906869999[SST=1,SD=0x000001,internet]
-UPF: receive GTP-U￯ﾼﾌforward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
-SMF: PDU session modified -> null
-SMF: PDU session released -> attacker01_fakeUE4:1761906870057
-SMF: PDU session modified -> null
-SMF: PDU session released -> attacker01_fakeUE7:1761906870178
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session modified -> null
-SMF: PDU session released -> attacker01_fakeUE9:1761906872130
-SMF: PDU session modified -> null
-SMF: PDU session released -> attacker01_fakeUE8:1761906872290
+UPF: GTP-U Transponder starting on port=2152
+gNB: has added UE RRC connection 940584193
+gNB: Connect context Key=940584193
+gNB: has added UE NGAP connection 940584193
+Failed to load HN public key, a temporary key will be used: HN public key not configured
+UE[null][SM] Current States => RRC=IDLE, NAS=UNREGISTERED
+=== UE start ===
+UE[ue1][SM] RRC -> CONNECTING
+UE[ue1][SM] Current States => RRC=CONNECTING, NAS=UNREGISTERED
+UE[ue1][Rrc] send RRC Setup Request
+TimerManager: start timer T3560, Timeout=5000ms
+PhysicalChannel: downlink forward to UE RRC/NGAP
+gNB RRC: receive RRC Setup Request
+gNB RRC: send RRC Setup
+gNB[940584193]: receive RRC Setup Request
+PhysicalChannel: downlink forward to UE RRC/NGAP
+UE[ue1][Rrc] receive RRC Setup
+UE[ue1][Rrc] send RRC Setup Complete
+TimerManager: cancel timer T3560
+UE[ue1] RRC connected???send NAS Registration Request
+UE[ue1][SM] RRC -> CONNECTED
+UE[ue1][SM] Current States => RRC=CONNECTED, NAS=UNREGISTERED
+UE[ue1][SM] NAS -> REGISTRATION_PENDING
+UE[ue1][SM] Current States => RRC=CONNECTED, NAS=REGISTRATION_PENDING
+UE[ue1] try slice SST=1,SD=0x000001
+UE[ue1][NAS] build Registration Request, seq=0
+UE[ue1][Ngap] send UplinkNASTransport
+TimerManager: start timer T3560, Timeout=5000ms
+PhysicalChannel: downlink forward to UE RRC/NGAP
+gNB RRC: receive RRC Setup Complete
+gNB[940584193]: RRC Connection completed
+PhysicalChannel: uplink forward to gNB NGAP
+NSSF: UE=940584193 request slice SST=1,SD=0x000001 verify success
+AMF: receive Registration Request
+AUSF: Generate complete Authentication Request
+PhysicalChannel: uplink forward to gNB NGAP
+UE[ue1][Ngap] receive DownlinkNASTransport
+TimerManager: cancel timer T3560
+UE[ue1][NAS] receive Authentication Request
+UE[ue1] handle Authentication Request
+UE[ue1][SEC] derive kAmf, knasEnc, knasInt (based CK/IK)
+UE[ue1][SEC] Certification passed �V?? return RES
+UE[ue1][NAS] build Authentication Response, seq=1
+UE[ue1][Ngap] send UplinkNASTransport
+TimerManager: start timer T3561, Timeout=5000ms
+PhysicalChannel: uplink forward to gNB NGAP
+AMF: receive Authentication Response
+AMF: RES Verification passed
+AMF: 5G-AKA Authentication successful, preparing to send Security Mode Command
+AMF: send Security Mode Command
+PhysicalChannel: uplink forward to gNB NGAP
+UE[ue1][Ngap] receive DownlinkNASTransport
+TimerManager: cancel timer T3561
+UE[ue1][NAS] receive Security Mode Command
+UE[ue1] handle Security Mode Command
+UE[ue1] 5G-AKA Authentication completed, secure mode is about to be activated.
+UE[ue1][SEC] Handle safe mode commands and activate safety
+UE[ue1][NAS] build Security Mode Complete(security protect), seq=2
+UE[ue1][Ngap] send UplinkNASTransport
+PhysicalChannel: uplink forward to gNB NGAP
+AMF: receive Security Mode Complete???Protected???
+AMF: send Registration Accept
+SMF: PDU session established -> 940584193:1771842546463[SST=1,SD=0x000001,internet]
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 22, cap: 2048))
+PhysicalChannel: uplink forward to gNB NGAP
+UE[ue1][Ngap] receive DownlinkNASTransport
+UE[ue1][NAS] receive Registration Accept
+UE[ue1] handle Registration Accept
+UE[ue1][SM] NAS -> REGISTERED
+UE[ue1][SM] Current States => RRC=CONNECTED, NAS=REGISTERED
+UE[ue1][SM] NAS -> SECURITY_ACTIVE
+UE[ue1][SM] Current States => RRC=CONNECTED, NAS=SECURITY_ACTIVE
+UE[ue1] Registration completed successfully
+Simulator: RegistrationResult=true, cause=0
+====Network slicing attack simulation====
+NSSF: UE=attacker01 request slice SST=1,SD=0x000001 verify success
+NSSF: UE=attacker01 request slice SST=1,SD=0x999999 verify fail
+NSSF: UE=attacker01 request slice SST=2,SD=0x000002 verify fail
+Attacker discover 1 valid slices: [entity.common.slice.SliceProfile@193f604a]
+SMF: PDU session established -> attacker01_fakeUE0:1771842566002[SST=1,SD=0x000001,internet]
+SMF: PDU session established -> attacker01_fakeUE1:1771842566002[SST=1,SD=0x000001,internet]
+SMF: PDU session established -> attacker01_fakeUE3:1771842566003[SST=1,SD=0x000001,internet]
+SMF: PDU session established -> attacker01_fakeUE2:1771842566002[SST=1,SD=0x000001,internet]
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session released -> attacker01_fakeUE3:1771842568042
+SMF: PDU session established -> attacker01_fakeUE4:1771842568042[SST=1,SD=0x000001,internet]
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
+SMF: PDU session modified -> null
+SMF: PDU session released -> attacker01_fakeUE2:1771842568152
+SMF: PDU session established -> attacker01_fakeUE5:1771842568152[SST=1,SD=0x000001,internet]
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
+SMF: PDU session modified -> null
+SMF: PDU session released -> attacker01_fakeUE1:1771842568316
+SMF: PDU session established -> attacker01_fakeUE6:1771842568316[SST=1,SD=0x000001,internet]
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
+SMF: PDU session modified -> null
+SMF: PDU session released -> attacker01_fakeUE0:1771842568573
+SMF: PDU session established -> attacker01_fakeUE7:1771842568573[SST=1,SD=0x000001,internet]
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session released -> attacker01_fakeUE5:1771842570139
+SMF: PDU session established -> attacker01_fakeUE8:1771842570139[SST=1,SD=0x000001,internet]
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session released -> attacker01_fakeUE4:1771842570528
+SMF: PDU session established -> attacker01_fakeUE9:1771842570528[SST=1,SD=0x000001,internet]
+UPF: receive GTP-U???forward: DatagramPacket(/127.0.0.1:2152 => /0:0:0:0:0:0:0:0:2152, PooledUnsafeDirectByteBuf(ridx: 0, widx: 31, cap: 2048))
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session released -> attacker01_fakeUE6:1771842570994
+SMF: PDU session modified -> null
+SMF: PDU session released -> attacker01_fakeUE7:1771842571153
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session modified -> null
+SMF: PDU session released -> attacker01_fakeUE8:1771842572103
+SMF: PDU session modified -> null
+SMF: PDU session released -> attacker01_fakeUE9:1771842572729
 
-=== Simulation ended ===
+=== Simulation ended ===
